@@ -1,22 +1,16 @@
 import { defineConfig } from "tsup";
 
+// One output file per source module (bundle: false) so the module-level "use client"
+// directives in lib/ survive; a bundle drops them or hoists one over unrelated modules.
+// Declarations come from tsc (tsconfig.build.json); scripts/postbuild.mjs fixes import
+// specifiers and derives the .d.cts files. The CSS is built separately (`bun run css`).
 export default defineConfig({
-  entry: {
-    index: "lib/index.ts",
-    charts: "lib/charts/index.ts",
-    editor: "lib/editor/index.ts",
-    dnd: "lib/dnd/index.ts",
-    topology: "lib/topology/index.ts",
-    "os-icons": "lib/os-icons/index.ts",
-    console: "lib/console/index.ts",
-    "locales/hu": "lib/locales/hu.ts",
-  },
+  entry: ["lib/**/*.{ts,tsx}", "!lib/**/*.d.ts"],
   format: ["esm", "cjs"],
-  dts: true,
+  bundle: false,
+  dts: false,
   sourcemap: true,
-  splitting: true, // shared chunks between entries; ESM keeps statements shakeable
-  treeshake: true,
-  clean: false, // dist/ also holds the built CSS
-  external: [/^react($|\/)/, /^react-dom($|\/)/, /^@visx\//, /^@codemirror\//, /^@dnd-kit\//, /^@xyflow\//, /^simple-icons$/, /^@xterm\//, /^@novnc\//, /^react-markdown$/, /^remark-/, /^rehype-/],
-  banner: { js: '"use client";' },
+  splitting: false,
+  clean: true, // dist/ is wiped, so the CSS must be rebuilt afterwards
+  onSuccess: "tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
 });

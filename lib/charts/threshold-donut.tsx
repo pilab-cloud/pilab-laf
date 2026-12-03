@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../cn";
 import { ChartLegend, ChartTooltipFor, entryAnim, motionVars, tweenClass, useChartLaf, useChartMotion, useTooltipDismiss, type ChartAnimate, type ChartTooltipContext, type ChartTooltipOption, type LegendItem } from "./chart-kit";

@@ -1,3 +1,5 @@
+"use client";
+
 import { Pie } from "@visx/shape";
 import * as React from "react";
 import { cn } from "../cn";

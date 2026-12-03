@@ -1,3 +1,5 @@
+"use client";
+
 import { FileQuestion, LockKeyhole, ServerCrash, TimerOff, WifiOff } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";

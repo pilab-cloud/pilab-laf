@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, Copy, Eye, EyeOff } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";

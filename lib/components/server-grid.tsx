@@ -1,3 +1,5 @@
+"use client";
+
 import { RefreshCw, Search } from "lucide-react";
 import * as React from "react";
 import { useLafDefaults } from "../i18n";

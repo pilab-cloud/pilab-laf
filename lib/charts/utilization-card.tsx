@@ -1,3 +1,5 @@
+"use client";
+
 import { AlertCircle } from "lucide-react";
 import * as React from "react";
 import { Card, CardActions, CardBody, CardFooter, CardHeader, CardTitle } from "../components/card";

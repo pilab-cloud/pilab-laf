@@ -1,3 +1,5 @@
+"use client";
+
 import { type LegacyColumnDef as ColumnDef, getCoreRowModel, getFilteredRowModel, getSortedRowModel, useLegacyTable as useReactTable } from "@tanstack/react-table/legacy";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ArrowDown, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Columns3, Loader2, MoreHorizontal, RefreshCw, Rows3, Search, X } from "lucide-react";

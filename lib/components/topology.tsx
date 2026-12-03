@@ -1,3 +1,5 @@
+"use client";
+
 import { Background, Controls, MiniMap, ReactFlow, ReactFlowProvider, type Edge, type Node } from "@xyflow/react";
 import * as React from "react";
 import { cn } from "../cn";

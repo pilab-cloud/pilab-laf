@@ -47,34 +47,34 @@
       "require": "./dist/index.cjs"
     },
     "./charts": {
-      "types": "./dist/charts.d.ts",
-      "import": "./dist/charts.js",
-      "require": "./dist/charts.cjs"
+      "types": "./dist/charts/index.d.ts",
+      "import": "./dist/charts/index.js",
+      "require": "./dist/charts/index.cjs"
     },
     "./editor": {
-      "types": "./dist/editor.d.ts",
-      "import": "./dist/editor.js",
-      "require": "./dist/editor.cjs"
+      "types": "./dist/editor/index.d.ts",
+      "import": "./dist/editor/index.js",
+      "require": "./dist/editor/index.cjs"
     },
     "./dnd": {
-      "types": "./dist/dnd.d.ts",
-      "import": "./dist/dnd.js",
-      "require": "./dist/dnd.cjs"
+      "types": "./dist/dnd/index.d.ts",
+      "import": "./dist/dnd/index.js",
+      "require": "./dist/dnd/index.cjs"
     },
     "./topology": {
-      "types": "./dist/topology.d.ts",
-      "import": "./dist/topology.js",
-      "require": "./dist/topology.cjs"
+      "types": "./dist/topology/index.d.ts",
+      "import": "./dist/topology/index.js",
+      "require": "./dist/topology/index.cjs"
     },
     "./os-icons": {
-      "types": "./dist/os-icons.d.ts",
-      "import": "./dist/os-icons.js",
-      "require": "./dist/os-icons.cjs"
+      "types": "./dist/os-icons/index.d.ts",
+      "import": "./dist/os-icons/index.js",
+      "require": "./dist/os-icons/index.cjs"
     },
     "./console": {
-      "types": "./dist/console.d.ts",
-      "import": "./dist/console.js",
-      "require": "./dist/console.cjs"
+      "types": "./dist/console/index.d.ts",
+      "import": "./dist/console/index.js",
+      "require": "./dist/console/index.cjs"
     },
     "./locales/hu": {
       "types": "./dist/locales/hu.d.ts",
@@ -86,10 +86,14 @@
       "import": "./dist/locales/*.js",
       "require": "./dist/locales/*.cjs"
     },
-    "./styles.css": "./dist/app.css"
+    "./styles.css": "./dist/app.css",
+    "./theme.css": "./src/theme.css",
+    "./fonts/*": "./fonts/*"
   },
   "files": [
     "dist",
+    "src/theme.css",
+    "src/admin.css",
     "fonts",
     "README.md",
     "CHANGELOG.md",
@@ -100,7 +104,7 @@
     "dev": "bun run css && concurrently -k -n css,vite \"bun run css:watch\" \"vite --config playground/vite.config.ts\"",
     "css": "tailwindcss -i ./src/app.css -o ./dist/app.css --minify && tailwindcss -i ./src/guide.css -o ./dist/guide.css --minify",
     "css:watch": "tailwindcss -i ./src/app.css -o ./dist/app.css --watch",
-    "build": "bun run css && tsup",
+    "build": "tsup && bun run css",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "sync": "bun run css && cp dist/app.css ../3so/sso/api/webauth/static/app.css && cp fonts/* ../3so/sso/api/webauth/static/fonts/",

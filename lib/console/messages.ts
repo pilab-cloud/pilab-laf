@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { useLaf } from "../i18n";
 import { consoleEn } from "../messages/console.en";

@@ -1,3 +1,5 @@
+"use client";
+
 import { defaultRangeExtractor, useVirtualizer, type Range } from "@tanstack/react-virtual";
 import { ChevronDown, ChevronRight, RotateCw } from "lucide-react";
 import * as React from "react";

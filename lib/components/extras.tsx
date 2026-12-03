@@ -1,3 +1,5 @@
+"use client";
+
 import { labelSlotStyle, type LabelSlot } from "./label-slot";
 import { AlertTriangle, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Info, Minus, Plus, X, XCircle } from "lucide-react";
 import * as React from "react";

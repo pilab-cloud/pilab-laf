@@ -1,3 +1,5 @@
+"use client";
+
 import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import * as ContextPrimitive from "@radix-ui/react-context-menu";
 import { Check, ChevronRight, Circle } from "lucide-react";

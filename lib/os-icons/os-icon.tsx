@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../cn";
 import { useLaf } from "../i18n";

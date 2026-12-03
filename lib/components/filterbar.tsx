@@ -1,3 +1,5 @@
+"use client";
+
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Bookmark, Check, Pencil, Star, Trash2, X } from "lucide-react";
 import * as React from "react";

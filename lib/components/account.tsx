@@ -1,3 +1,5 @@
+"use client";
+
 import { Fingerprint, KeyRound, Laptop, LogOut, ShieldCheck, Smartphone, Tablet, Trash2, RefreshCw, Plus } from "lucide-react";
 import * as React from "react";
 import { useLafDefaults } from "../i18n";

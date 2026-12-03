@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowDown, ArrowUp, Minus } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";

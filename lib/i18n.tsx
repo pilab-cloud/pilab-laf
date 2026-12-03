@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { createFormatters, type Formatters } from "./foundation-format";
 import type { accountEn } from "./messages/account.en";

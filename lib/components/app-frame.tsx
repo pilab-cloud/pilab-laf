@@ -1,3 +1,5 @@
+"use client";
+
 import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ExternalLink, Menu, Monitor, Moon, Sun } from "lucide-react";
 import * as React from "react";

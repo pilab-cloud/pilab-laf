@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronRight, Download, FolderPlus, Maximize2, Minimize2, Plus, Trash2 } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";
@@ -616,7 +618,6 @@ export function DatastoreBrowser({
       </div>
       {naming && (
         <form
-          className="flex items-end gap-2"
           onSubmit={(e) => {
             e.preventDefault();
             const n = folderName.trim();
@@ -626,15 +627,23 @@ export function DatastoreBrowser({
             setNaming(false);
           }}
         >
-          <Field label={l.folderName} htmlFor="ds-new-folder">
+          <Field
+            label={l.folderName}
+            htmlFor="ds-new-folder"
+            className="mb-0"
+            actions={
+              <>
+                <Button type="submit" size="sm">
+                  {l.create}
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => setNaming(false)}>
+                  {l.cancel}
+                </Button>
+              </>
+            }
+          >
             <Input id="ds-new-folder" autoFocus value={folderName} onChange={(e) => setFolderName(e.target.value)} />
           </Field>
-          <Button type="submit" size="sm">
-            {l.create}
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setNaming(false)}>
-            {l.cancel}
-          </Button>
         </form>
       )}
       <div className="grid gap-3 md:grid-cols-[14rem_1fr]">

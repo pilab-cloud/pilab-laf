@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { useLafDefaults } from "../i18n";
 import { uiEn } from "../messages/ui.en";

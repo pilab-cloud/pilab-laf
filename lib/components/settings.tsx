@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronDown, ChevronUp, Pencil, Plus, Trash2 } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";

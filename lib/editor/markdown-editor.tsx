@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { autocompletion, closeBrackets } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";

@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, Copy } from "lucide-react";
 import * as React from "react";
 import { useLaf } from "../i18n";

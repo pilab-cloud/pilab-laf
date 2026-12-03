@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 /** `animate` prop of every chart: on/off or tuned timing. Always off under `prefers-reduced-motion`. */

@@ -1,0 +1,50 @@
+export declare const portalEn: {
+    layout: {
+        home: string;
+        search: string;
+        searchPlaceholder: string;
+        appSwitcher: string;
+        appSwitcherTitle: string;
+        currentApp: string;
+        allApps: string;
+        noApps: string;
+        navigation: string;
+        pageSections: string;
+        external: string;
+        pages: string;
+        apps: string;
+        goTo: (title: string) => string;
+        openApp: (name: string) => string;
+    };
+    home: {
+        welcome: (name: string) => string;
+        welcomeAnonymous: string;
+        subtitle: string;
+        favourites: string;
+        recent: string;
+        allApps: string;
+        announcements: string;
+        quickActions: string;
+        noFavourites: string;
+        noRecent: string;
+        noAnnouncements: string;
+        addFavourite: (name: string) => string;
+        removeFavourite: (name: string) => string;
+        lastOpened: (when: string) => string;
+        dismiss: (title: string) => string;
+    };
+    serverGrid: {
+        retry: string;
+        loadFailed: string;
+        rowsPerPage: string;
+        loadingData: string;
+        refreshing: string;
+        results: (from: number, to: number, total: number) => string;
+        resultsUnknown: (from: number, to: number) => string;
+        noResults: string;
+        search: string;
+        page: (page: number) => string;
+        clearFilters: string;
+        refresh: string;
+    };
+};

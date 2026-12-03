@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronDown, ChevronRight } from "lucide-react";
 import * as React from "react";
 import { useControllableState } from "../utils";

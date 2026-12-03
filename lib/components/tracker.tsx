@@ -1,3 +1,5 @@
+"use client";
+
 import { Command } from "cmdk";
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import * as PopoverPrimitive from "@radix-ui/react-popover";

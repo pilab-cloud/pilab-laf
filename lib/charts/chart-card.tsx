@@ -1,3 +1,5 @@
+"use client";
+
 import { Download, Eye, EyeOff, RefreshCw } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";

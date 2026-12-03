@@ -1,3 +1,5 @@
+"use client";
+
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { ChevronDown, Search, X } from "lucide-react";
 import * as React from "react";

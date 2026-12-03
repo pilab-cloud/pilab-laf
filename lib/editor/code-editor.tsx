@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { defaultKeymap, history, historyKeymap, indentLess, indentMore } from "@codemirror/commands";
 import { json } from "@codemirror/lang-json";

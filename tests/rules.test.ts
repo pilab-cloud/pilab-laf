@@ -58,7 +58,7 @@ describe("i18n rules (design F1)", () => {
 
 // Label palette (ADR-11): every -fg/-bg pair must reach WCAG AA for text; base slots 3:1 for non-text on --bg.
 describe("label palette tokens (design F4)", () => {
-  const css = readFileSync(join(__dirname, "../src/app.css"), "utf8");
+  const css = readFileSync(join(__dirname, "../src/theme.css"), "utf8");
   const tok = (n: string) => css.match(new RegExp(`--${n}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
   const lum = (hex: string) => {
     const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -103,7 +103,7 @@ describe("logical CSS properties for RTL (design §7.4)", () => {
     expect(hits).toEqual([]);
   });
   it("the stylesheet's component classes are logical too", () => {
-    const css = readFileSync(join(__dirname, "../src/app.css"), "utf8");
+    const css = readFileSync(join(__dirname, "../src/theme.css"), "utf8");
     const applied = [...css.matchAll(/@apply ([^;]+);/g)].flatMap((m) => m[1]!.split(/\s+/));
     expect(applied.filter((t) => physical.test(t) && !/^(?:left|right)-\d/.test(t))).toEqual([]);
   });
@@ -131,5 +131,20 @@ describe("320 px sweep (design §7.4)", () => {
       })
       .map(({ tok, line }) => `${tok}:${line}`);
     expect(bad).toEqual([]);
+  });
+});
+
+// RSC: the build keeps one output file per module, so every module that needs the client runtime
+// declares "use client" itself. Server-safe modules (pure components, tokens, catalogues) must not.
+describe("client directive rule", () => {
+  const walk = (d: string): string[] =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : /\.tsx?$/.test(e.name) ? [join(d, e.name)] : []));
+  const libFiles = walk(join(__dirname, "../lib"));
+  const hasDirective = (src: string) => /^"use client";/.test(src);
+
+  it.each(libFiles.map((f) => [f.slice(join(__dirname, "../lib").length + 1), f]))("%s declares \"use client\" when it uses hooks or context", (_name, f) => {
+    const src = readFileSync(f as string, "utf8");
+    const usesHooks = /\b(?:React\.)?(?:use[A-Z]\w*|createContext)\(/.test(src) || /import\s*\{[^}]*\b(?:use[A-Z]\w*|createContext)\b[^}]*\}\s*from\s*"react"/.test(src);
+    if (usesHooks) expect(hasDirective(src)).toBe(true);
   });
 });

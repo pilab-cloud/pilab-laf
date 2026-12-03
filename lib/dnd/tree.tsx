@@ -1,3 +1,5 @@
+"use client";
+
 import { DndContext, PointerSensor, useDraggable, useDroppable, useSensor, useSensors, type DragMoveEvent } from "@dnd-kit/core";
 import * as React from "react";
 import type { TreeDragAdapter, TreeDropPosition } from "../components/tree";

@@ -1,3 +1,5 @@
+"use client";
+
 import { AlertTriangle, CheckCircle2, ChevronDown, Info, Megaphone, X, XCircle } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";

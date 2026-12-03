@@ -1,3 +1,5 @@
+"use client";
+
 import { Laptop, Smartphone, Tablet, KeyRound } from "lucide-react";
 import * as React from "react";
 import { cn } from "../cn";

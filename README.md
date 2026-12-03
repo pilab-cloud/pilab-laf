@@ -39,7 +39,7 @@ Core rules: dark only · Lato · border radius ≤ 4px · tokens only, no inline
 ```bash
 bun install
 bun run dev        # CSS watcher + Vite playground → http://localhost:5173
-bun run build      # CSS + tsup → dist/index.{js,cjs,d.ts}, dist/app.css
+bun run build      # tsup (one file per module) + tsc declarations + CSS → dist/
 bun run typecheck
 bun run test       # vitest + axe smoke/keyboard tests (tests/)
 bun run sync       # build CSS and copy app.css + fonts into shadow-sso webauth/static

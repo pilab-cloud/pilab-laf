@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { createFormatters, type BytesOptions, type DateTimeOptions, type DurationOptions, type Formatters, type RelativeOptions } from "./foundation-format";
 

@@ -2,6 +2,20 @@
 
 Follows [semver](https://semver.org). Pre-1.0, minor versions may contain breaking changes; deprecations are announced one minor ahead.
 
+## 1.1.0
+
+### Changed
+- React Server Components: `"use client"` is no longer stamped on every output file. The build now emits one file per module (tsup `bundle: false`, declarations via `tsc`, `scripts/postbuild.mjs` for import extensions and `.d.cts`), and only modules that use hooks, context or inline handlers declare `"use client"`. Server-safe modules (`Button`'s file, `cn`, catalogues, glyph/icon data) can now be imported from server components without becoming client code. `tests/rules.test.ts` fails if a hook-using module lacks the directive.
+- `dist/` layout: sub-entries moved from `dist/<entry>.js` to `dist/<entry>/index.js`. The package `exports` map is updated, so public import paths (`@pilab/laf/charts`, …) are unchanged; deep imports into `dist/` were never supported.
+- `bun run build` now runs `tsup && bun run css` (tsup cleans `dist/`, so the CSS is built last).
+
+### Added
+- `Field` takes `actions`, rendered beside the control so buttons stay aligned to the input instead of dropping below the error/hint.
+- `Input` and `Textarea` forward refs.
+
+### Fixed
+- New-folder form in `DatastoreBrowser`: Create/Cancel are aligned to the input, not the bottom of the field group.
+
 ## 1.0.0
 
 See [`docs/MIGRATION.md`](docs/MIGRATION.md).

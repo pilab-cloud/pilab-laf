@@ -1,3 +1,5 @@
+"use client";
+
 import { observeElementRect, useVirtualizer, type Virtualizer } from "@tanstack/react-virtual";
 import * as React from "react";
 import { cn } from "../cn";

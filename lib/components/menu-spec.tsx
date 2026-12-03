@@ -1,3 +1,5 @@
+"use client";
+
 import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check } from "lucide-react";
 import * as React from "react";

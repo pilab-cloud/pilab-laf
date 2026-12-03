@@ -1,3 +1,5 @@
+"use client";
+
 import * as ContextPrimitive from "@radix-ui/react-context-menu";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Search } from "lucide-react";

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Compartment, EditorState, type Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
